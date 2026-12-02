@@ -61,20 +61,25 @@ header h1{font-size:2em;text-shadow:0 2px 4px rgba(0,0,0,.25)}
 .wb li small{color:var(--mute);display:block;margin-top:4px}
 .tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .tools .btn{padding:7px 12px;font-size:.82em;font-weight:600}
-.btn:focus-visible,.opt:focus-visible,.ch:focus-visible,.wb li:focus-visible,.note-tab:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.btn:focus-visible,.opt:focus-visible,.ch:focus-visible,.wb li:focus-visible,.note-tab:focus-visible,.toc-pill:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .note-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .note-tab{padding:8px 13px;border:2px solid var(--line);background:var(--soft);border-radius:8px;cursor:pointer;font:inherit;font-size:.86em;font-weight:600;color:var(--ink);transition:.2s}
 .note-tab:hover{border-color:var(--p)}
 .note-tab.on{background:var(--p);border-color:var(--p);color:#fff}
-.note-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--soft);border-radius:10px;margin-bottom:18px;font-size:.88em}
+.note-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--soft);border-radius:10px;margin-bottom:14px;font-size:.88em}
 .note-bar .acts{display:flex;gap:8px;flex-wrap:wrap}
 .note-bar .btn{padding:7px 14px;font-size:.86em}
-.note-body{line-height:1.75;font-size:.98em;color:var(--ink)}
-.note-body h1{font-size:1.55em;margin:4px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.note-body h2{font-size:1.28em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#1e3a8a}
-.note-body h3{font-size:1.1em;margin:18px 0 8px;color:#1f2937}
+.note-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;background:#f8fafc;border:1px solid #dbeafe;border-radius:10px;margin-bottom:18px;font-size:.84em}
+.note-toc-label{font-weight:700;color:#1e3a8a;margin-right:4px}
+.toc-pill{padding:4px 10px;border:1px solid #dbeafe;background:#fff;border-radius:999px;cursor:pointer;font:inherit;color:#1e40af;transition:.15s}
+.toc-pill:hover{background:#eff6ff;border-color:var(--p)}
+.note-body{line-height:1.78;font-size:.98em;color:var(--ink)}
+.note-body h1{font-size:1.58em;margin:4px 0 14px;padding-bottom:10px;border-bottom:2px solid #dbeafe;color:#0f172a}
+.note-body h2{font-size:1.22em;margin:26px 0 12px;padding:8px 13px;border-left:4px solid var(--p);background:#f8fafc;border-radius:6px;color:#1e3a8a}
+.note-body h3{font-size:1.08em;margin:18px 0 8px;color:#1e293b}
 .note-body h4{font-size:1em;margin:14px 0 6px;color:#374151}
 .note-body p{margin:8px 0}
+.note-body strong{color:#0f172a}
 .note-body ul,.note-body ol{margin:8px 0 10px 22px}
 .note-body li{margin:4px 0}
 .note-body hr{border:none;border-top:1px solid var(--line);margin:18px 0}
@@ -84,13 +89,14 @@ header h1{font-size:2em;text-shadow:0 2px 4px rgba(0,0,0,.25)}
 .note-body pre code{background:transparent;color:inherit;padding:0}
 .note-body a{color:var(--p);text-decoration:none;font-weight:600}
 .note-body a:hover{text-decoration:underline}
-.tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px}
+.tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
 .note-body table{width:100%;border-collapse:collapse;font-size:.9em}
 .note-body th,.note-body td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top}
-.note-body th{background:#f8fafc;font-weight:700}
+.note-body th{background:#eef2ff;color:#1e3a8a;font-weight:700}
 .note-body tr:nth-child(even) td{background:#fafafa}
-.note-body .mermaid{margin:14px 0;padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;overflow-x:auto;text-align:center}
-.math-block{overflow-x:auto;margin:10px 0;padding:4px 0;text-align:center}
+.note-body tbody tr:hover td{background:#f8fafc}
+.note-body .mermaid{margin:14px 0;padding:14px;background:#fff;border:1px solid #dbeafe;border-radius:10px;overflow-x:auto;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.math-block{overflow-x:auto;margin:12px 0;padding:10px 12px;background:#f8fafc;border-radius:8px;text-align:center}
 .callout{margin:12px 0;padding:12px 15px;border-left:4px solid;border-radius:8px}
 .callout-head{font-weight:800;margin-bottom:4px;font-size:.94em}
 .callout-note{background:#eff6ff;border-color:#3b82f6;color:#1e3a8a}
@@ -98,6 +104,8 @@ header h1{font-size:2em;text-shadow:0 2px 4px rgba(0,0,0,.25)}
 .callout-important{background:#f5f3ff;border-color:#8b5cf6;color:#5b21b6}
 .callout-warning{background:#fffbeb;border-color:#f59e0b;color:#92400e}
 .callout-caution{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.note-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:16px;border-top:2px solid var(--line)}
+.note-foot .btn{padding:8px 14px;font-size:.88em}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-size:2.2em;font-weight:900;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:none;animation:toast 1.1s ease forwards;z-index:20;white-space:nowrap}
 .float{position:fixed;font-weight:900;font-size:1.2em;color:var(--ok);text-shadow:0 1px 0 #fff;pointer-events:none;animation:float .9s ease-out forwards;z-index:20}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
@@ -259,25 +267,84 @@ const ALERT_META = {
   CAUTION: ['callout-caution', '🚨 CAUTION']
 };
 const escHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let mermaidReady = false;
+function fallbackInline(txt) {
+  const slots = [];
+  let s = txt.replace(/@@MATH_\d+@@/g, m => `@@MS_${slots.push(m) - 1}@@`)
+    .replace(/`([^`\n]+)`/g, (_, c) => `@@MS_${slots.push(`<code>${escHtml(c)}</code>`) - 1}@@`);
+  s = escHtml(s)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, l, u) => `<a href="${u.replace(/"/g, '&quot;')}">${l}</a>`)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
+  return s.replace(/@@MS_(\d+)@@/g, (_, i) => slots[+i]);
+}
+function fallbackMarkdown(md) {
+  const blocks = [];
+  let src = md.replace(/\r\n/g, '\n').replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    const cls = lang ? ` class="language-${escHtml(lang)}"` : '';
+    return `\n@@BLK_${blocks.push(`<pre><code${cls}>${escHtml(code.replace(/\n$/, ''))}</code></pre>`) - 1}@@\n`;
+  });
+  const lines = src.split('\n'), out = [], splitRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], t = l.trim();
+    if (!t) continue;
+    let m;
+    if ((m = t.match(/^@@BLK_(\d+)@@$/))) { out.push(blocks[+m[1]]); continue; }
+    if (/^(-{3,}|\*{3,})$/.test(t)) { out.push('<hr>'); continue; }
+    if ((m = t.match(/^(#{1,4})\s+(.*)$/))) { const h = m[1].length; out.push(`<h${h}>${fallbackInline(m[2])}</h${h}>`); continue; }
+    if (t.startsWith('>')) {
+      const bq = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) bq.push(fallbackInline(lines[i++].trim().replace(/^>\s?/, '')));
+      i--; out.push(`<blockquote><p>${bq.join('<br>')}</p></blockquote>`); continue;
+    }
+    if (t.includes('|') && i + 1 < lines.length && /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(lines[i + 1].trim())) {
+      const ths = splitRow(t).map(c => `<th>${fallbackInline(c)}</th>`).join('');
+      i += 2; const rows = [];
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+        rows.push(`<tr>${splitRow(lines[i++]).map(c => `<td>${fallbackInline(c)}</td>`).join('')}</tr>`);
+      }
+      i--; out.push(`<table><thead><tr>${ths}</tr></thead><tbody>${rows.join('')}</tbody></table>`); continue;
+    }
+    if (/^[-*]\s+/.test(t)) {
+      const lis = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) lis.push(`<li>${fallbackInline(lines[i++].trim().replace(/^[-*]\s+/, ''))}</li>`);
+      i--; out.push(`<ul>${lis.join('')}</ul>`); continue;
+    }
+    if (/^\d+\.\s+/.test(t)) {
+      const lis = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) lis.push(`<li>${fallbackInline(lines[i++].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+      i--; out.push(`<ol>${lis.join('')}</ol>`); continue;
+    }
+    const para = [fallbackInline(t)];
+    while (i + 1 < lines.length && lines[i + 1].trim() && !/^(#{1,4}\s|>|[-*]\s|\d+\.\s|---|\*\*\*|@@BLK_)/.test(lines[i + 1].trim()) && !(lines[i + 1].includes('|') && i + 2 < lines.length && /^\|?(\s*:?-+:?\s*\|)/.test(lines[i + 2].trim()))) {
+      para.push(fallbackInline(lines[++i].trim()));
+    }
+    out.push(`<p>${para.join(' ')}</p>`);
+  }
+  return out.join('\n');
+}
+function parseMarkdown(s) {
+  if (window.marked && typeof window.marked.parse === 'function') return window.marked.parse(s, { gfm: true, breaks: false });
+  if (typeof window.marked === 'function') return window.marked(s, { gfm: true, breaks: false });
+  return fallbackMarkdown(s);
+}
 function renderMarkdownSafe(md) {
   const codeSlots = [], mathSlots = [];
   let s = md.replace(/```[\s\S]*?```/g, m => `@@CODE_${codeSlots.push(m) - 1}@@`);
   s = s.replace(/`[^`\n]+`/g, m => `@@CODE_${codeSlots.push(m) - 1}@@`);
   s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, body) => `@@MATH_${mathSlots.push({ d: true, v: body }) - 1}@@`);
-  s = s.replace(/(^|[^\\])\$(?!\s)([^$\n]+?)(?<!\s|\\)\$/g, (_, pre, body) => `${pre}@@MATH_${mathSlots.push({ d: false, v: body }) - 1}@@`);
+  s = s.replace(/(^|[^\\])\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (_, pre, body) => `${pre}@@MATH_${mathSlots.push({ d: false, v: body }) - 1}@@`);
   s = s.replace(/@@CODE_(\d+)@@/g, (_, i) => codeSlots[+i]);
-  let html = typeof window.marked === 'function' ? window.marked.parse(s, { gfm: true, breaks: false }) : `<pre>${escHtml(md)}</pre>`;
-  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => {
-    const it = mathSlots[+i];
-    return it.d ? `<div class="math-block">$$${escHtml(it.v)}$$</div>` : `<span class="math-inline">$${escHtml(it.v)}$</span>`;
-  });
-  return html;
+  let html = parseMarkdown(s);
+  html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathSlots[+i].d ? `<div class="math-block" data-math-idx="${i}"></div>` : `<span class="math-inline" data-math-idx="${i}"></span>`);
+  return { html, mathSlots };
 }
 function renderNotes(noteId) {
   cur = null;
   const notes = Array.isArray(window.NOTES_DATA) ? window.NOTES_DATA : [];
   if (!notes.length) return emptyView('📖', '未找到笔记数据', '请运行 python merge_questions.py 生成 notes_data.js。');
-  const note = notes.find(n => n.id === noteId) || notes[0];
+  const noteIdx = Math.max(0, notes.findIndex(n => n.id === noteId));
+  const note = notes[noteIdx];
   curNoteId = note.id;
   try { history.replaceState(null, '', `#notes/${note.id}`); } catch {}
 
@@ -305,9 +372,22 @@ function renderNotes(noteId) {
   acts.append(gh);
   bar.append(acts);
 
+  const { html, mathSlots } = renderMarkdownSafe(note.content);
   const body = el('article', 'note-body');
-  body.innerHTML = renderMarkdownSafe(note.content);
+  body.innerHTML = html;
 
+  body.querySelectorAll('[data-math-idx]').forEach(node => {
+    const slot = mathSlots[+node.dataset.mathIdx];
+    if (!slot) return;
+    if (window.katex && typeof window.katex.render === 'function') {
+      try {
+        window.katex.render(slot.v.trim(), node, { displayMode: slot.d, throwOnError: false });
+        return;
+      } catch {}
+    }
+    const code = el('code', '', slot.v.trim());
+    node.replaceChildren(code);
+  });
   body.querySelectorAll('pre > code.language-mermaid').forEach(code => {
     const div = el('div', 'mermaid', code.textContent);
     code.parentElement.replaceWith(div);
@@ -345,21 +425,47 @@ function renderNotes(noteId) {
     }
   });
 
-  $('#stage').replaceChildren(nav, bar, body);
-
-  if (typeof window.renderMathInElement === 'function') {
-    try {
-      window.renderMathInElement(body, {
-        delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
-        throwOnError: false
-      });
-    } catch (e) { console.warn('KaTeX 渲染异常', e); }
+  const h2s = [...body.querySelectorAll('h2')];
+  let toc = null;
+  if (h2s.length >= 2) {
+    toc = el('div', 'note-toc');
+    toc.append(el('span', 'note-toc-label', '📑 本篇目录：'));
+    h2s.forEach((h, i) => {
+      h.id = `note-sec-${i}`;
+      const p = el('button', 'toc-pill', h.textContent.trim());
+      p.type = 'button';
+      p.onclick = () => h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toc.append(p);
+    });
   }
+
+  const foot = el('div', 'note-foot');
+  const prevNote = notes[noteIdx - 1], nextNote = notes[noteIdx + 1];
+  const leftActs = el('div', 'acts');
+  if (prevNote) leftActs.append(btn(`← ${prevNote.title}`, '', () => { renderNotes(prevNote.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  leftActs.append(btn('⬆ 返回顶部', '', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
+  const rightActs = el('div', 'acts');
+  if (note.quizChapter && byChapter.has(note.quizChapter)) {
+    rightActs.append(btn('✏️ 去刷本章对应题', 'pri', () => {
+      try { history.replaceState(null, '', '#quiz'); } catch {}
+      tab('chapter');
+      startChapter(note.quizChapter);
+    }));
+  }
+  if (nextNote) rightActs.append(btn(`${nextNote.title} →`, '', () => { renderNotes(nextNote.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  foot.append(leftActs, rightActs);
+
+  const stageItems = toc ? [nav, bar, toc, body, foot] : [nav, bar, body, foot];
+  $('#stage').replaceChildren(...stageItems);
+
   const mNodes = body.querySelectorAll('.mermaid');
   if (mNodes.length && window.mermaid) {
     try {
-      window.mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
-      window.mermaid.run({ nodes: mNodes });
+      if (!mermaidReady) {
+        window.mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+        mermaidReady = true;
+      }
+      Promise.resolve(window.mermaid.run({ nodes: [...mNodes] })).catch(e => console.warn('Mermaid 渲染异常', e));
     } catch (e) { console.warn('Mermaid 渲染异常', e); }
   }
 }
