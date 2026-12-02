@@ -12,8 +12,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DB, JS = HERE / "quiz_database.json", HERE / "quiz_data.js"
+NOTES_JS = HERE / "notes_data.js"
 BANK = HERE / "question_bank"
 TYPES, DIFFS = {"single", "multi", "tf"}, {"easy", "medium", "hard"}
+NOTE_SPECS = [
+    ("readme", "README.md", "📋 总览与考务", "hw01"),
+    ("01", "notes/ipo-pb-and-ddm.md", "01. IPO 与 DDM 推导", "wb01"),
+    ("02", "notes/equity-valuation.md", "02. 股票估值与治理", "ch01"),
+    ("03", "notes/fx-and-bop.md", "03. 外汇与国际收支", "ch02"),
+    ("04", "notes/commodities-and-forwards.md", "04. 商品与远期定价", "ch03"),
+    ("hw", "notes/homework-ch03-ch09.md", "HW. 【必看】作业精解", "hw01"),
+    ("05", "notes/futures-options-and-digital-assets.md", "05. 【拓展/不考】期权期货", "ch04"),
+]
 
 
 def check(q, chapter_ids):
@@ -97,6 +107,27 @@ def main(paths):
                   "window.QUIZ_DATA = " + json.dumps(db, ensure_ascii=False, indent=2) + ";\n",
                   encoding="utf-8")
     print(f"题库共 {len(db['questions'])} 题，已同步到 {JS.name}")
+    build_notes_js()
+
+
+def build_notes_js():
+    notes = []
+    for nid, rel, title, qch in NOTE_SPECS:
+        p = HERE / rel
+        if p.exists():
+            notes.append({
+                "id": nid,
+                "file": rel,
+                "title": title,
+                "quizChapter": qch,
+                "content": p.read_text(encoding="utf-8"),
+            })
+    NOTES_JS.write_text(
+        "// 自动生成，请勿手改：编辑 notes/*.md 后运行 python merge_questions.py\n"
+        "window.NOTES_DATA = " + json.dumps(notes, ensure_ascii=False, indent=2) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"笔记共 {len(notes)} 篇，已同步到 {NOTES_JS.name}")
 
 
 if __name__ == "__main__":
