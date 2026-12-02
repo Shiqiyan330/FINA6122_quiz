@@ -1,0 +1,231 @@
+{
+  "chapters": [
+    {
+      "id": "wb01",
+      "title": "WB. 【板书增量】IPO、三地税率与外汇惯例精练"
+    }
+  ],
+  "coverage": [
+    "2026-10-27: 中美 GDP/债/股体量、NP Corp IPO P/B=3 财富放大、圈钱与禁售期、中美港7列制度与税率表、DDM 递归与换元推导",
+    "2026-11-03: Book Value vs Fundamental Value、三类董事、五大指数 P/B & P/E 表、建行 CCB 白板 ¥8.32 计算、财年与 1Q 分红",
+    "2026-11-10: 中美经常账户精确分解、全球货币报价惯例双栏表、美元 Gold & Energy ~100% 及 CIPS ONLY in CNH"
+  ],
+  "questions": [
+    {
+      "id": "wb01-001",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【10/27 白板宏观对照】课堂开篇白板对比了美国与中国的实体经济及股债市场规模（IMG_0016）。以下哪组数据完全符合白板记录？",
+      "options": [
+        "美国 GDP $32 tr. / 债市 $128 tr. / 股市 $65 tr.；中国 GDP ¥140 tr.（约 US$20 tr.）/ 债市 ¥180 tr. / 股市 ¥123 tr.",
+        "美国股市 $128 tr. 大于美国债市 $65 tr.；中国股市 ¥180 tr. 大于中国债市 ¥123 tr.",
+        "中国 GDP ¥140 tr. 折合约 140 万亿美元，高于美国 GDP",
+        "美国债市规模只有其 GDP 的一半左右"
+      ],
+      "answer": [0],
+      "hint": "对比中美两国：债市（Bond）和股市（Equity）谁的体量更大？记住美国 32 / 128 / 65 与中国 140 / 180 / 123 的数量级。",
+      "explanation": "【苏格拉底解析】\n10/27 白板精准记录：\n- 美国：GDP $32 tr.，Bond $128 tr.（约 GDP 的 4 倍），Equity $65 tr.；\n- 中国：GDP ¥140 tr.（约合 US$20 tr.），Bond ¥180 tr.，Equity ¥123 tr.。\n两国共同特征是**债券市场规模均显著大于股票市场**。",
+      "difficulty": "easy",
+      "tags": ["宏观体量", "中美股债", "10/27白板"],
+      "source": "notes/ipo-pb-and-ddm.md §2"
+    },
+    {
+      "id": "wb01-002",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【10/27 白板 NP Corp IPO 案例】IPO 前 NP Corp 资产 $100、负债 $50、原始股东权益 $50（共 1 股）。若公司以 P/B = 3 倍的价格 IPO 增发 1 股新股（筹得 $150 现金），且上市后市场继续维持 P/B = 3 估值，请问 IPO 后公司“新净资产（New Book Value）”、总市值以及原始股东手中那 1 股的市值分别是多少？",
+      "options": [
+        "新净资产 $150；总市值 $450；原始 1 股市值 $225",
+        "新净资产 $200；总市值 $600；原始 1 股市值 $150",
+        "新净资产 $200；总市值 $600；原始 1 股市值 $300（变成原账面 $50 的 6 倍！）",
+        "新净资产 $250；总市值 $750；原始 1 股市值 $375"
+      ],
+      "answer": [2],
+      "hint": "把新募得的 $150 现金加到原权益 $50 上算出 New Book Value；再用 New Book Value × 3 算总市值，最后平分给总共 2 股！",
+      "explanation": "【苏格拉底解析】\n1. 新净资产 New Book Value = 原权益 $50 + 新募现金 $150 = $200（共 2 股，每股净资产从 $50 升至 $100）；\n2. 市场按 P/B = 3 估值 → New Market Cap = 3 × $200 = $600；\n3. 原始股东手中 1 股占一半市值 = $600 / 2 = $300（相对原始 $50 净资产瞬间放大 **6 倍**）！",
+      "difficulty": "medium",
+      "tags": ["IPO机制", "P/B乘数", "NP Corp"],
+      "source": "notes/ipo-pb-and-ddm.md §3"
+    },
+    {
+      "id": "wb01-003",
+      "chapter": "wb01",
+      "type": "multi",
+      "question": "承接 NP Corp 的 IPO 案例：为什么白板上老师特意写了“圈錢”以及红字警告“I cannot sell — 禁售期（Lock-up Period）”？关于禁售期及其三地监管，下列说法正确的有：",
+      "options": [
+        "高 P/B 发行新股能使创始人账面财富暴涨（如从 $50 变为 $300），若不限制抛售，创始人可能在 IPO 当天套现走人损害新股东利益",
+        "因此监管强制设立禁售期（Lock-up Period），限制原始大股东在上市后一段时间内卖出股份",
+        "白板对比的三地禁售期与监管机构为：中国内地 CSRC（证监会）12–36 个月、香港 SFC 6–12 个月、美国 SEC 90–180 天",
+        "美国的禁售期是全球最长的，长达 36 个月以上"
+      ],
+      "answer": [0, 1, 2],
+      "hint": "对比三地禁售期严厉程度：中国内地（12–36 mth） vs 香港（6–12 mth） vs 美国（90–180 days）。",
+      "explanation": "【苏格拉底解析】\n- A、B 解释了禁售期的底层金融逻辑（防止高估值 IPO 圈钱后立刻套现离场）；\n- C 准确还原了 10/27 白板全表：中国 CSRC 12–36 个月（最长最严） > 香港 SFC 6–12 个月 > 美国 SEC 90–180 天（最短）。",
+      "difficulty": "easy",
+      "tags": ["圈钱", "禁售期", "CSRC/SEC/SFC"],
+      "source": "notes/ipo-pb-and-ddm.md §3, §4"
+    },
+    {
+      "id": "wb01-004",
+      "chapter": "wb01",
+      "type": "multi",
+      "question": "【10/27 白板三地股市税率与散户结构总表】对比中国内地（China）、美国（US）与香港（HK）股票市场制度，以下白板数据描述正确的有：",
+      "options": [
+        "散户交易量占比（Trade % in Retail）：中国内地高达 60–90%，明显高于香港的 40% 与美国的 25%",
+        "资本利得税（Capital Gain Tax）：香港为 0（免税）；中国内地个人（Ind.）免征（0）而企业按企业所得税征收；美国区分长期（LT = 20%）与短期（ST = Income 税率）",
+        "企业所得税（Corp tax）白板对比：中国 25%、美国 21%、香港 16.5%",
+        "香港对所有个人股票交易资本利得征收高达 38% 的重税"
+      ],
+      "answer": [0, 1, 2],
+      "hint": "回忆香港作为国际金融中心在税制（16.5% / 15% / CGT = 0）上的显著低税优势，以及 A 股极高的散户交易换手特征。",
+      "explanation": "【苏格拉底解析】\n- A、B、C 全部精确对应 `IMG_0027` 7 列完整白板总表！\n- D 错误：香港资本利得税（Capital Gain Tax）为 **0**，个人所得税约 15%。",
+      "difficulty": "medium",
+      "tags": ["中美港对比", "资本利得税", "散户占比"],
+      "source": "notes/ipo-pb-and-ddm.md §4"
+    },
+    {
+      "id": "wb01-005",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【10/27 白板零增长 DDM 递归推导】在推导零增长永续股息股票价格 P = D/r 时，白板把无穷级数写成了 P = [1/(1+r)] × (D + P)。为什么括号里第二项恰好就等于 P 本身？",
+      "options": [
+        "因为假设了第 1 年年末的股息 D 永远等于公司资产负债表上的现金",
+        "因为从无穷等比级数 D/(1+r) + D/(1+r)² + D/(1+r)³ + ... 中提取公因子 1/(1+r) 后，括号里剩下的无穷项 D/(1+r) + D/(1+r)² + ... 与原价格 P 的表达式一模一样",
+        "因为 P 在第 1 年后就不再存在，所以只剩 D",
+        "因为市场规定股票每年必须上涨正好 r 倍"
+      ],
+      "answer": [1],
+      "hint": "动笔把 D/(1+r) + D/(1+r)² + D/(1+r)³ + ... 提一个 1/(1+r) 到括号外，看看括号里面第一项、第二项和原式是不是一回事？",
+      "explanation": "【苏格拉底解析】\n提取 1/(1+r) 后：P = [1/(1+r)] × { D + [D/(1+r) + D/(1+r)² + ...] }。\n由于无穷期没有尽头，中括号里的无穷项恰恰就是 P 本身！因此 P = [1/(1+r)](D + P) ⇒ P(1+r) = D + P ⇒ P·r = D ⇒ P = D / r。",
+      "difficulty": "medium",
+      "tags": ["DDM递归推导", "零增长模型"],
+      "source": "notes/ipo-pb-and-ddm.md §5.2"
+    },
+    {
+      "id": "wb01-006",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【10/27 白板 Gordon Growth 换元推导】在推导固定增长率 g 下的 DDM 时，教师设换元因子 X = (1 + g) / (1 + r)，从而将无穷级数写为 P = DX + DX² + DX³ + ... = X(D + P)。由此解出 P 的最终红框表达式是：",
+      "options": [
+        "P = D × (1 + g) / (r - g)",
+        "P = D × (1 + r) / (r - g)",
+        "P = D / (1 + g)",
+        "P = D × (r - g) / (1 + g)"
+      ],
+      "answer": [0],
+      "hint": "由 P = X(D + P) 解出 P = D × X / (1 - X)，再把 X = (1+g)/(1+r) 代回去上下同乘 (1+r) 化简！",
+      "explanation": "【苏格拉底解析】\nP(1 - X) = DX ⇒ P = D × [X / (1 - X)]。\n代入 X = (1+g)/(1+r)：\n分子分母同乘 (1+r) 得：[(1+g)] / [(1+r) - (1+g)] = (1+g) / (r - g)！\n这就是白板用一行换元替代繁琐等比数列求和的精妙之处：P = D × (1+g)/(r-g)。",
+      "difficulty": "hard",
+      "tags": ["Gordon Growth推导", "换元法"],
+      "source": "notes/ipo-pb-and-ddm.md §5.3"
+    },
+    {
+      "id": "wb01-007",
+      "chapter": "wb01",
+      "type": "multi",
+      "question": "【11/03 白板：账面价值 vs 内在价值 & 董事局分类】结合 11/03 白板更新与擦痕复原笔记，以下概念对应正确的有：",
+      "options": [
+        "Book Value（账面价值）属于“向后看（backward looking）”的会计口径（Net Asset = Asset - Borrow = Shareholders' Equity）",
+        "Stock Price / Fundamental Value（内在价值）属于“向前看（forward looking）”的未来股息折现口径",
+        "董事局（Board of Directors）包含三类董事：执行董事（Executive，高管代表）、非执行董事（Non-Executive，大股东代表）与独立非执行董事（INED，代表公众/中小投资者）",
+        "独立非执行董事专门负责代表大股东操纵关联交易"
+      ],
+      "answer": [0, 1, 2],
+      "hint": "比较会计资产负债表（历史记录）与 DDM 估值（未来现金流）的时间方向，再回忆香港/内地上市银行常见的三类董事名称。",
+      "explanation": "【苏格拉底解析】\n- A、B、C 均准确还原了 11/03 白板核心定义。\n- D 错误：独立非执行董事（INEDs）恰恰是为了保护公众投资者与中小股东、制衡大股东与管理层而设。",
+      "difficulty": "easy",
+      "tags": ["Book vs Intrinsic", "三类董事", "11/03白板"],
+      "source": "notes/equity-valuation.md §1.1, §4.1"
+    },
+    {
+      "id": "wb01-008",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【11/03 白板五大指数估值总表】下表是白板 IMG_0092 给出的五大股票指数 P/B 与 P/E 对比：SZ (3 / 17)、SH (1.5 / 17)、NASDAQ (5.4 / 33)、S&P 500 (5.5 / 29)。其中香港恒生指数（HSI）当时对应的 P/B 与 P/E 分别为：",
+      "options": [
+        "P/B = 3.0，P/E = 25",
+        "P/B = 5.4，P/E = 33",
+        "P/B = 1.2，P/E = 14（三地中最便宜）",
+        "P/B = 1.5，P/E = 17"
+      ],
+      "answer": [2],
+      "hint": "录音中提到香港市场“整体偏低”，白板精确写出了两个具体数字——比上证的 P/B 1.5 和 P/E 17 还要再低一截！",
+      "explanation": "【苏格拉底解析】\n`IMG_0092` 白板完整记录了香港恒生指数 HSI 的精准数字：**P/B = 1.2，P/E = 14**，在深圳（3 / 17）、上海（1.5 / 17）、纳斯达克（5.4 / 33）和标普 500（5.5 / 29）中均处于最低估值水平。",
+      "difficulty": "easy",
+      "tags": ["HSI估值", "P/B与P/E表", "11/03白板"],
+      "source": "notes/equity-valuation.md §2.3"
+    },
+    {
+      "id": "wb01-009",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【11/03 白板复原：中国建设银行（CCB）精确 DDM 演算】从白板底痕完整复原的课堂实操输入为：当前市价 P = ¥10，2025 年股息 D = ¥0.4，股息增长率 g = 4%，折现率 r = 9%。代入 P = [(1 + g)/(r - g)] × D 算出的建行理论内在价值是多少，相对市价如何？",
+      "options": [
+        "¥8.00，高于市价 ¥10",
+        "¥8.32（板书圈注 ≈ ¥8.3），低于市价 ¥10",
+        "¥10.40，高于市价 ¥10",
+        "¥13.00，高于市价 ¥10"
+      ],
+      "answer": [1],
+      "hint": "分子 = (1 + 4%) × 0.4 = 0.416；分母 = 9% - 4% = 0.05。算一算 0.416 ÷ 0.05 等于多少？",
+      "explanation": "【苏格拉底解析】\nP_DDM = (1.04 / 0.05) × 0.4 = 0.416 / 0.05 = **¥8.32**（白板圈注约为 ¥8.3），略低于当时市场交易价格 ¥10，正对应讲师口述“不算很接近，但也不太远”。\n\n【陷阱拆解】¥8.00 是漏乘 (1 + g) 直接算 0.4 / 0.05 的结果。",
+      "difficulty": "medium",
+      "tags": ["建行CCB", "DDM计算", "白板复原"],
+      "source": "notes/equity-valuation.md §3"
+    },
+    {
+      "id": "wb01-010",
+      "chapter": "wb01",
+      "type": "single",
+      "question": "【11/03 白板财年与分红时间轴】根据 IMG_0095 白板时间轴，在“Jan 1 → Dec. 31（Fiscal Year 财政年度 / Full Year Closing）”之后，上市公司通常在何时召开“Board Meeting”审议上一年度财务报告并决定派息政策（Div. Policy %）？",
+      "options": [
+        "次年第一季度（1Q Board Meeting，即约 3–4 月）",
+        "每年 12 月 31 日凌晨之前",
+        "每五年召开一次董事会决定",
+        "每天早上 9:15 与央行中间价同步发布"
+      ],
+      "answer": [0],
+      "hint": "刚结束 12 月 31 日全年结账（Full Year Closing），需要审计和编表时间，一般在下一年的第几季度开董事会？",
+      "explanation": "【苏格拉底解析】\n白板 `IMG_0095` 明确画出了 `Jan 1 — Dec. 31 (Full Year Closing) — 1Q (next yr): 1Q Board Meeting (Approv. Fin Report last yr. & Div. Policy %)`，与课堂口述每年 3–4 月定分红完全对应。",
+      "difficulty": "easy",
+      "tags": ["财政年度", "1Q Board Meeting", "分红决策"],
+      "source": "notes/equity-valuation.md §4.1"
+    },
+    {
+      "id": "wb01-011",
+      "chapter": "wb01",
+      "type": "multi",
+      "question": "【11/10 白板外汇报价惯例全表】根据 IMG_0163 与 IMG_0165 白板记录的国际外汇报价惯例，下列归类与数字换算正确的有：",
+      "options": [
+        "按 Per US$（1 美元兑多少本币）报价的货币包括：CNY (CNH)、JPY、KRW (Korea)、SGD、MYR、PHP、INR、IDR（板书简写 IND）",
+        "按 US$ / per ccy（1 单位外币兑多少美元）报价的货币包括：EUR、GBP (£)、CHF (Swiss)、CAD (Canada)、AUD（板书 AUS）",
+        "白板示例：International Convention 下 USD/CNY = ¥6.67 / US$1，取倒数即约 0.15... / ¥1",
+        "EUR 和 GBP 按照国际惯例也是报成“1 美元兑多少欧元/英镑”"
+      ],
+      "answer": [0, 1, 2],
+      "hint": "想一想亚洲主要货币 vs 欧系及英联邦系主要货币（EUR, GBP, CHF, CAD, AUD）在交易室的习惯标价方向。",
+      "explanation": "【苏格拉底解析】\n- A、B、C 完整对应 11/10 白板 `FX Quotation Convention` 全表与 `6.67 ↔ 0.15` 倒数示例！\n- D 错误：EUR、GBP 习惯采用直接标价（1 欧元/英镑值多少美元），这也恰好对应 Ch.9 作业 P4（`$1.104/€1`）和 P18（`$1.35/£1`）的标价方式。",
+      "difficulty": "medium",
+      "tags": ["外汇报价惯例", "Per US$", "11/10白板"],
+      "source": "notes/fx-and-bop.md §3.2"
+    },
+    {
+      "id": "wb01-012",
+      "chapter": "wb01",
+      "type": "multi",
+      "question": "【11/10 白板 IMG_0166 关键增量】关于美元在全球金融中的主导地位以及人民币跨境系统 CIPS 的特性，白板 IMG_0166 给出的精确信息包括：",
+      "options": [
+        "在黄金与能源大宗商品计价结算（Gold & Energy）中，美元占比接近 ~100%",
+        "美元全球央行外汇储备占比 57%、贸易结算占比 40%、每日外汇交易量占比 90%",
+        "CIPS 同时具备报文与支付功能（Both Msg + Payment system），参与行约 2,000 家，且目前仅限人民币（ONLY in CNH）",
+        "CIPS 目前已经取代 SWIFT 成为全球美元清算的唯一官方网络"
+      ],
+      "answer": [0, 1, 2],
+      "hint": "注意看白板第 4 条（Gold & Energy）以及右侧竖线后 CIPS 框出的三大特征（Both Msg + Payment / ~2000 banks / ONLY in ...）。",
+      "explanation": "【苏格拉底解析】\n- A 是白板补充的第 4 项重磅数据（黄金与能源 ~100% 美元主导）；\n- B 是前面三项精确占比；\n- C 是白板对 CIPS 的三个关键定性：报文+支付合一、约 2,000 家银行、**ONLY in CNH**（只处理人民币）。D 明显错误。",
+      "difficulty": "medium",
+      "tags": ["美元主导", "黄金与能源", "CIPS"],
+      "source": "notes/fx-and-bop.md §6.1, §6.2"
+    }
+  ]
+}
