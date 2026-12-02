@@ -334,6 +334,14 @@ function renderMarkdownSafe(md) {
   s = s.replace(/`[^`\n]+`/g, m => `@@CODE_${codeSlots.push(m) - 1}@@`);
   s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, body) => `@@MATH_${mathSlots.push({ d: true, v: body }) - 1}@@`);
   s = s.replace(/(^|[^\\])\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (_, pre, body) => `${pre}@@MATH_${mathSlots.push({ d: false, v: body }) - 1}@@`);
+  const hasMarked = !!(window.marked && (typeof window.marked.parse === 'function' || typeof window.marked === 'function'));
+  if (hasMarked) {
+    s = s.replace(/\*\*([^\n]+?)\*\*/g, (m, inner) => {
+      if (/^\s|\s$|\*\*/.test(inner)) return m;
+      return /[^\w\u4e00-\u9fff]/.test(inner[0]) || /[^\w\u4e00-\u9fff]/.test(inner[inner.length - 1])
+        ? `<strong>${inner}</strong>` : m;
+    });
+  }
   s = s.replace(/@@CODE_(\d+)@@/g, (_, i) => codeSlots[+i]);
   let html = parseMarkdown(s);
   html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathSlots[+i].d ? `<div class="math-block" data-math-idx="${i}"></div>` : `<span class="math-inline" data-math-idx="${i}"></span>`);
@@ -432,7 +440,9 @@ function renderNotes(noteId) {
     toc.append(el('span', 'note-toc-label', '📑 本篇目录：'));
     h2s.forEach((h, i) => {
       h.id = `note-sec-${i}`;
-      const p = el('button', 'toc-pill', h.textContent.trim());
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll('.katex-mathml, annotation').forEach(x => x.remove());
+      const p = el('button', 'toc-pill', clone.textContent.trim());
       p.type = 'button';
       p.onclick = () => h.scrollIntoView({ behavior: 'smooth', block: 'start' });
       toc.append(p);
